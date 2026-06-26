@@ -26,6 +26,10 @@
           "value": "async-pipeline run-task pack"
         },
         {
+          "name": "pipeline:task:playwright.install",
+          "value": "async-pipeline run-task playwright.install"
+        },
+        {
           "name": "pipeline:task:sync.check",
           "value": "async-pipeline run-task sync.check"
         },
@@ -70,6 +74,10 @@
       "value": "async-pipeline run-task pack"
     },
     {
+      "name": "pipeline:task:playwright.install",
+      "value": "async-pipeline run-task playwright.install"
+    },
+    {
       "name": "pipeline:task:sync.check",
       "value": "async-pipeline run-task sync.check"
     },
@@ -98,6 +106,6 @@
       "value": "async-pipeline run verify --force"
     }
   ],
-  "hash": "sha256:ad9a174f3f8d9eaa7efb55bf813b03ae5039b7b947b5567764b4638910a214cc",
-  "generatedAt": "2026-06-26T21:40:42.670Z"
+  "hash": "sha256:8b34a8172f8d3f8a6ca883f350601cca4b5f766dfe34c9a1b4359083618e75ba",
+  "generatedAt": "2026-06-26T21:44:32.557Z"
 }

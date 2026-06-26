@@ -15,6 +15,7 @@
     "pipeline:sync:generate": "async-pipeline sync generate",
     "pipeline:task:github.check": "async-pipeline run-task github.check",
     "pipeline:task:pack": "async-pipeline run-task pack",
+    "pipeline:task:playwright.install": "async-pipeline run-task playwright.install",
     "pipeline:task:sync.check": "async-pipeline run-task sync.check",
     "pipeline:task:test": "async-pipeline run-task test",
     "pipeline:verify": "async-pipeline run verify",

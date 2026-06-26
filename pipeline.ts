@@ -52,7 +52,7 @@ export default definePipeline({
       runners: ["package"],
       targets: "root",
       jobs: ["verify"],
-      tasks: ["github.check", "sync.check", "test", "pack"],
+      tasks: ["github.check", "sync.check", "playwright.install", "test", "pack"],
       scripts: {
         "github:check": "github check",
         "github:generate": "github generate",
@@ -71,9 +71,17 @@ export default definePipeline({
   tasks: {
     test: task({
       description: "Run @async/perf unit and CLI tests.",
+      dependsOn: ["playwright.install"],
       inputs: ["package"],
       cache: false,
       run: sh`pnpm --dir packages/perf test`
+    }),
+
+    "playwright.install": task({
+      description: "Install the Chromium runtime required by Playwright-backed CLI tests.",
+      inputs: ["packages/perf/package.json", "pnpm-lock.yaml"],
+      cache: false,
+      run: sh`pnpm --dir packages/perf exec playwright install chromium --with-deps`
     }),
 
     "sync.check": task({
