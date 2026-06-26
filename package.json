@@ -1,0 +1,28 @@
+{
+  "name": "perf-workspace",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.7.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "async-pipeline": "async-pipeline",
+    "pipeline:github:check": "async-pipeline github check",
+    "pipeline:github:generate": "async-pipeline github generate",
+    "pipeline:sync:check": "async-pipeline sync check",
+    "pipeline:sync:generate": "async-pipeline sync generate",
+    "pipeline:task:github.check": "async-pipeline run-task github.check",
+    "pipeline:task:pack": "async-pipeline run-task pack",
+    "pipeline:task:sync.check": "async-pipeline run-task sync.check",
+    "pipeline:task:test": "async-pipeline run-task test",
+    "pipeline:verify": "async-pipeline run verify",
+    "pipeline:verify:force": "async-pipeline run verify --force",
+    "release:check": "pnpm run pipeline:verify:force",
+    "test": "pnpm --dir packages/perf test"
+  },
+  "devDependencies": {
+    "@async/pipeline": "0.9.30"
+  }
+}

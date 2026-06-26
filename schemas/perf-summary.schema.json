@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://async.local/schemas/perf-summary.schema.json",
+  "title": "PerfSummary",
+  "type": "object",
+  "required": ["version", "runId", "passed", "scenarioCount", "failedScenarioCount", "scenarios"],
+  "properties": {
+    "version": { "type": "integer", "const": 1 },
+    "runId": { "type": "string" },
+    "passed": { "type": "boolean" },
+    "scenarioCount": { "type": "integer" },
+    "failedScenarioCount": { "type": "integer" },
+    "scenarios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "passed", "summaryPath", "reportPath", "packetPath", "budgetFailureCount"],
+        "properties": {
+          "name": { "type": "string" },
+          "passed": { "type": "boolean" },
+          "summaryPath": { "type": "string" },
+          "reportPath": { "type": "string" },
+          "packetPath": { "type": "string" },
+          "worstInteractionMs": { "type": "number" },
+          "totalBlockingMs": { "type": "number" },
+          "budgetFailureCount": { "type": "integer" }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://async.local/schemas/perf-findings.schema.json",
+  "title": "PerfFindings",
+  "type": "object",
+  "required": ["version", "runId", "scenario", "passed", "summary", "budgetFailures", "findings", "artifacts"],
+  "properties": {
+    "version": { "type": "integer", "const": 1 },
+    "runId": { "type": "string" },
+    "scenario": { "type": "string" },
+    "passed": { "type": "boolean" },
+    "summary": {
+      "type": "object",
+      "required": ["worstInteractionMs", "totalBlockingMs", "longTaskCount", "maxLongTaskMs", "scriptMs", "layoutMs", "paintMs"],
+      "properties": {
+        "worstInteractionMs": { "type": "number" },
+        "totalBlockingMs": { "type": "number" },
+        "longTaskCount": { "type": "integer" },
+        "maxLongTaskMs": { "type": "number" },
+        "scriptMs": { "type": "number" },
+        "layoutMs": { "type": "number" },
+        "paintMs": { "type": "number" },
+        "gcMs": { "type": "number" }
+      },
+      "additionalProperties": true
+    },
+    "budgetFailures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["budget", "actual", "limit", "delta"],
+        "properties": {
+          "budget": { "type": "string" },
+          "actual": { "type": "number" },
+          "limit": { "type": "number" },
+          "delta": { "type": "number" },
+          "scenario": { "type": "string" },
+          "step": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "severity", "scenario", "score", "evidence"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "long-task",
+              "slow-interaction",
+              "expensive-script",
+              "expensive-layout",
+              "expensive-style-recalc",
+              "expensive-paint",
+              "network-blocked-interaction",
+              "hydration-or-resume-cost",
+              "route-transition-cost",
+              "gc-pressure",
+              "regression"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["critical", "high", "medium", "low"]
+          },
+          "score": { "type": "number" },
+          "scenario": { "type": "string" },
+          "step": { "type": "string" },
+          "selector": { "type": "string" },
+          "durationMs": { "type": "number" },
+          "blockingMs": { "type": "number" },
+          "repeatability": {
+            "type": "object",
+            "properties": {
+              "seenInRuns": { "type": "integer" },
+              "totalRuns": { "type": "integer" }
+            },
+            "additionalProperties": true
+          },
+          "traceWindow": {
+            "type": "object",
+            "properties": {
+              "startMs": { "type": "number" },
+              "endMs": { "type": "number" }
+            },
+            "additionalProperties": true
+          },
+          "topEvents": { "type": "array" },
+          "topSourceLocations": { "type": "array" },
+          "likelyCause": { "type": "string" },
+          "suggestedFixDirection": { "type": "string" },
+          "evidence": { "type": "object" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "required": ["tracePath", "reportPath", "packetPath"],
+      "properties": {
+        "tracePath": { "type": "string" },
+        "reportPath": { "type": "string" },
+        "packetPath": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

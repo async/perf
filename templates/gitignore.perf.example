@@ -1,0 +1,17 @@
+# perf tool state
+.async/perf/cache/
+.async/perf/tmp/
+.async/perf/chrome-user-data/
+.async/perf/discovered/
+.async/perf/pipeline/
+.async/perf/debug/
+
+# async runtime leases
+.async/locks/
+
+# measured perf records
+.perf/runs/
+.perf/compare/
+
+# optional: keep or ignore baselines by project policy
+# .perf/baselines/

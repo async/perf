@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://async.local/schemas/perf-config.schema.json",
+  "title": "PerfConfig",
+  "type": "object",
+  "required": ["app", "scenarios"],
+  "properties": {
+    "app": {
+      "type": "object",
+      "required": ["baseUrl", "readyUrl"],
+      "properties": {
+        "name": { "type": "string" },
+        "baseUrl": { "type": "string" },
+        "readyUrl": { "type": "string" },
+        "startCommand": { "type": "string" },
+        "reuseExistingServer": { "type": "boolean" },
+        "readinessTimeoutMs": { "type": "integer" }
+      },
+      "additionalProperties": true
+    },
+    "browser": { "type": "object", "additionalProperties": true },
+    "tracing": { "type": "object", "additionalProperties": true },
+    "pacing": { "type": "object", "additionalProperties": true },
+    "budgets": { "type": "object", "additionalProperties": true },
+    "scenarios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "steps"],
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "repeat": { "type": "integer" },
+          "warmup": { "type": "integer" },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["type"],
+              "properties": {
+                "type": { "type": "string" },
+                "label": { "type": "string" }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "explore": { "type": "object", "additionalProperties": true },
+    "reports": { "type": "object", "additionalProperties": true },
+    "verification": { "type": "object", "additionalProperties": true }
+  },
+  "additionalProperties": true
+}

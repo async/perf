@@ -1,0 +1,24 @@
+# perf tool state
+.async/perf/cache/
+.async/perf/tmp/
+.async/perf/chrome-user-data/
+.async/perf/discovered/
+.async/perf/pipeline/
+.async/perf/debug/
+.async/pipeline/
+.async/runs/
+.async/npm-cache/
+
+# async runtime leases
+.async/locks/
+
+# measured perf records
+.perf/runs/
+.perf/compare/
+
+# dependencies
+node_modules/
+packages/*/node_modules/
+
+# optional: keep or ignore baselines by project policy
+# .perf/baselines/

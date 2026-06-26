@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "runId": "2026-06-26T20-01-00Z",
+  "scenario": "dashboard-hot-path",
+  "passed": false,
+  "summary": {
+    "worstInteractionMs": 286,
+    "totalBlockingMs": 430,
+    "longTaskCount": 6,
+    "maxLongTaskMs": 180,
+    "scriptMs": 920,
+    "layoutMs": 160,
+    "paintMs": 40,
+    "gcMs": 20
+  },
+  "budgetFailures": [
+    {
+      "budget": "maxInteractionMs",
+      "actual": 286,
+      "limit": 200,
+      "delta": 86,
+      "scenario": "dashboard-hot-path",
+      "step": "click-first-project"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F001",
+      "kind": "slow-interaction",
+      "severity": "high",
+      "score": 1098,
+      "scenario": "dashboard-hot-path",
+      "step": "click-first-project",
+      "selector": "[data-testid='project-row']:first-of-type",
+      "durationMs": 286,
+      "blockingMs": 180,
+      "repeatability": {
+        "seenInRuns": 3,
+        "totalRuns": 3
+      },
+      "traceWindow": {
+        "startMs": 4210,
+        "endMs": 4496
+      },
+      "topEvents": [
+        {
+          "name": "FunctionCall",
+          "durationMs": 144
+        },
+        {
+          "name": "Layout",
+          "durationMs": 66
+        }
+      ],
+      "topSourceLocations": [
+        {
+          "file": "src/routes/dashboard/project-list.tsx",
+          "line": 88,
+          "column": 12,
+          "functionName": "computeVisibleProjects",
+          "selfTimeMs": 92,
+          "totalTimeMs": 144
+        }
+      ],
+      "likelyCause": "The click path performs expensive synchronous script work and layout before the next paint.",
+      "suggestedFixDirection": "Cache derived rows, defer non-visible detail work, and avoid layout reads after DOM writes.",
+      "evidence": {
+        "tracePath": ".perf/runs/2026-06-26T20-01-00Z/dashboard-hot-path/trace.json",
+        "reportPath": ".perf/runs/2026-06-26T20-01-00Z/dashboard-hot-path/perf-report.md"
+      }
+    }
+  ],
+  "artifacts": {
+    "tracePath": ".perf/runs/2026-06-26T20-01-00Z/dashboard-hot-path/trace.json",
+    "reportPath": ".perf/runs/2026-06-26T20-01-00Z/dashboard-hot-path/perf-report.md",
+    "packetPath": ".perf/runs/2026-06-26T20-01-00Z/dashboard-hot-path/codex-fix-packet.md"
+  }
+}

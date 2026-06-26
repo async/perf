@@ -1,0 +1,35 @@
+{
+  "name": "@async/perf",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Chrome trace capture and performance artifact tooling for Async packages.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/async/perf.git"
+  },
+  "bugs": {
+    "url": "https://github.com/async/perf/issues"
+  },
+  "homepage": "https://github.com/async/perf#readme",
+  "bin": {
+    "perf": "./bin/perf.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "perf": "node ./bin/perf.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@jridgewell/trace-mapping": "*",
+    "playwright": "*"
+  }
+}
